@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-primary: #ff5f00;
+    --color-secondary: #00e5ff;
+    --color-accent: #ff00ff;
+    --color-bg-dark: #0a0a0c;
+    --color-surface: #121216;
+
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+    :root {
+        --primary: #ff5f00;
+        --secondary: #00e5ff;
+        --accent: #ff00ff;
+        --background: #0a0a0c;
+        --text: #f0f0f2;
+        --surface: #121216;
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--text);
+        font-family: var(--font-body);
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .display-text {
+        font-family: var(--font-display);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+}
+
+@layer utilities {
+    .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .mesh-gradient {
+        background-color: var(--background);
+        background-image:
+            radial-gradient(at 0% 0%, rgba(255, 95, 0, 0.15) 0, transparent 50%),
+            radial-gradient(at 100% 100%, rgba(0, 229, 255, 0.15) 0, transparent 50%),
+            radial-gradient(at 100% 0%, rgba(255, 0, 255, 0.1) 0, transparent 50%);
+    }
+}
+
+/* Specificity Check Rule Implementation */
+.text-white {
+    color: white !important;
+}
+
+.bg-white {
+    background-color: white !important;
+}
+
+.text-queens-primary {
+    color: var(--primary) !important;
+}
+
+.text-queens-secondary {
+    color: var(--secondary) !important;
+}
