@@ -1,0 +1,451 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { Image } from "astro:assets";
+import "../styles/global.css";
+import "@fontsource-variable/cormorant";
+import "@fontsource-variable/montserrat";
+import "@fontsource-variable/caveat";
+import logo from "../assets/images/Hydra Logo.webp";
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Free Site Audit | Hydra Digital Ops</title>
+		<meta
+			name="description"
+			content="Find out exactly why Google is ranking your competitors above you — and what it takes to fix it."
+		/>
+		<ClientRouter />
+	</head>
+	<body
+		class="mesh-gradient min-h-screen selection:bg-primary selection:text-white"
+	>
+		<!-- Nav -->
+		<nav class="fixed top-0 left-0 w-full z-50 glass">
+			<div
+				class="max-w-[1440px] mx-auto px-6 py-4 flex justify-between items-center"
+			>
+				<a href="/" class="flex items-center">
+					<Image src={logo} alt="Hydra Logo" class="h-12 w-auto" />
+				</a>
+				<a
+					href="/"
+					class="text-sm font-semibold text-white/50 hover:text-white transition-colors flex items-center gap-2"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						class="w-4 h-4"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+					</svg>
+					Back to Home
+				</a>
+			</div>
+		</nav>
+
+		<main
+			class="relative z-10 px-6 pt-40 pb-24 max-w-[1440px] mx-auto"
+		>
+			<!-- Animated background orbs -->
+			<div
+				class="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
+			>
+				<div
+					id="audit-orb-1"
+					class="absolute -top-48 -right-48 w-[700px] h-[700px] rounded-full opacity-15"
+					style="background: radial-gradient(circle, #3B8332 0%, transparent 70%); filter: blur(100px); will-change: transform;"
+				>
+				</div>
+				<div
+					id="audit-orb-2"
+					class="absolute bottom-0 -left-48 w-[500px] h-[500px] rounded-full opacity-10"
+					style="background: radial-gradient(circle, #629C5B 0%, transparent 70%); filter: blur(80px); will-change: transform;"
+				>
+				</div>
+			</div>
+
+			<div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+				<!-- Left: Pitch -->
+				<div id="audit-left" class="space-y-10 lg:sticky lg:top-32">
+					<div class="space-y-6">
+						<div
+							class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest"
+						>
+							<span
+								class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
+							></span>
+							Free — No Strings Attached
+						</div>
+
+						<h1
+							id="audit-h1"
+							class="text-5xl md:text-6xl font-bold text-white leading-[0.95] tracking-tight"
+							style="font-family: var(--font-display);"
+						>
+							Your customers found you.<br/><span
+								class="text-gradient italic">Your site turned them away.</span
+							>
+						</h1>
+
+						<p
+							class="text-base md:text-lg text-white/50 font-normal leading-relaxed max-w-lg"
+						>
+							Right now, someone in your area is searching for exactly what you offer. They're ready to call, book, or walk in. But if your website doesn't give them what they need in the first few seconds — they're gone. Not to Google. To your competitor down the street.
+						</p>
+					</div>
+
+					<!-- The real cost -->
+					<div class="space-y-5">
+						<p
+							class="text-xs uppercase tracking-widest font-bold text-white/30"
+						>
+							Every time a visitor leaves your site, this happens:
+						</p>
+						<ul class="space-y-4">
+							{
+								[
+									{
+										icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
+										label: "A real person",
+										text: "who needed your service walked away without calling you.",
+									},
+									{
+										icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+										label: "Revenue you'll never see",
+										text: "because your site answered their search with confusion instead of clarity.",
+									},
+									{
+										icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
+										label: "Your competitor got the call",
+										text: "not because they're better — because their site was ready when yours wasn't.",
+									},
+									{
+										icon: "M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z",
+										label: "Google noticed",
+										text: "and moved you down a little more — making it even harder to be found next time.",
+									},
+								].map((item) => (
+									<li class="flex items-start gap-4">
+										<div class="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 mt-0.5">
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												class="w-4 h-4"
+												fill="none"
+												viewBox="0 0 24 24"
+												stroke="currentColor"
+												stroke-width="2"
+											>
+												<path
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													d={item.icon}
+												/>
+											</svg>
+										</div>
+										<span class="text-sm leading-relaxed">
+											<strong class="text-white font-semibold">{item.label}</strong>
+											<span class="text-white/50"> — {item.text}</span>
+										</span>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+
+					<!-- Bridge to the audit -->
+					<div class="glass p-6 rounded-2xl border-primary/20 bg-primary/5">
+						<p class="text-white/80 text-sm leading-relaxed">
+							<strong class="text-white block text-base mb-2" style="font-family: var(--font-display);">The audit shows you exactly where you're losing them.</strong>
+							We go through your site the same way a real customer does — and flag every moment they would have given up and left. No jargon. No fluff. Just a clear picture of what's costing you customers today.
+						</p>
+					</div>
+
+					<!-- Social proof -->
+					<div
+						class="glass p-7 rounded-2xl border-primary/20 bg-primary/5"
+					>
+						<div class="flex items-center gap-1 mb-3">
+							{
+								[...Array(5)].map(() => (
+									<svg
+										class="w-4 h-4 text-primary fill-primary"
+										viewBox="0 0 24 24"
+									>
+										<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+									</svg>
+								))
+							}
+						</div>
+						<p class="text-white/80 text-base leading-relaxed italic">
+							"I didn't realize how many people were visiting and leaving until I saw the audit. It was like finding money on the floor that I'd been walking past every day."
+						</p>
+						<p
+							class="text-white/30 text-xs font-bold uppercase tracking-widest mt-3"
+						>
+							— Marco R., Auto Repair, Barrington IL
+						</p>
+					</div>
+				</div>
+
+				<!-- Right: Form -->
+				<div id="audit-form-wrap">
+					<div
+						class="glass-strong p-8 md:p-12 rounded-3xl border-white/12 relative overflow-hidden"
+					>
+						<!-- Subtle inner glow -->
+						<div
+							class="absolute -top-16 -right-16 w-48 h-48 bg-primary/10 blur-[80px] rounded-full pointer-events-none"
+						>
+						</div>
+
+						<div class="relative">
+							<h2
+								class="text-2xl font-bold text-white mb-2"
+								style="font-family: var(--font-display);"
+							>
+								See exactly who you're losing — and why.
+							</h2>
+							<p class="text-white/40 text-sm mb-8">
+								Drop your site below. We'll walk through it like a real customer and send you a full report within 24 hours.
+							</p>
+
+							<form
+								id="audit-form"
+								class="space-y-5"
+								novalidate
+							>
+								<!-- Name -->
+								<div class="grid sm:grid-cols-2 gap-5">
+									<div class="space-y-2">
+										<label
+											class="text-xs font-bold uppercase tracking-widest text-white/40"
+											for="first-name">First Name</label
+										>
+										<input
+											id="first-name"
+											type="text"
+											placeholder="John"
+											class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all"
+										/>
+									</div>
+									<div class="space-y-2">
+										<label
+											class="text-xs font-bold uppercase tracking-widest text-white/40"
+											for="last-name">Last Name</label
+										>
+										<input
+											id="last-name"
+											type="text"
+											placeholder="Smith"
+											class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all"
+										/>
+									</div>
+								</div>
+
+								<!-- Business -->
+								<div class="space-y-2">
+									<label
+										class="text-xs font-bold uppercase tracking-widest text-white/40"
+										for="business">Business Name</label
+									>
+									<input
+										id="business"
+										type="text"
+										placeholder="Smith's Auto Repair"
+										class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all"
+									/>
+								</div>
+
+								<!-- Website URL -->
+								<div class="space-y-2">
+									<label
+										class="text-xs font-bold uppercase tracking-widest text-white/40"
+										for="website">Your Website URL</label
+									>
+									<input
+										id="website"
+										type="url"
+										placeholder="https://yoursite.com"
+										class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all"
+									/>
+								</div>
+
+								<!-- Email + Phone -->
+								<div class="grid sm:grid-cols-2 gap-5">
+									<div class="space-y-2">
+										<label
+											class="text-xs font-bold uppercase tracking-widest text-white/40"
+											for="email">Email</label
+										>
+										<input
+											id="email"
+											type="email"
+											placeholder="john@yourbiz.com"
+											class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all"
+										/>
+									</div>
+									<div class="space-y-2">
+										<label
+											class="text-xs font-bold uppercase tracking-widest text-white/40"
+											for="phone">Phone</label
+										>
+										<input
+											id="phone"
+											type="tel"
+											placeholder="(555) 000-0000"
+											class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all"
+										/>
+									</div>
+								</div>
+
+								<!-- Business Type -->
+								<div class="space-y-2">
+									<label
+										class="text-xs font-bold uppercase tracking-widest text-white/40"
+										for="industry"
+										>Type of Business</label
+									>
+									<select
+										id="industry"
+										class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white/60 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all appearance-none cursor-pointer"
+									>
+										<option value="" disabled selected
+											>Select your industry</option
+										>
+										<option value="auto">Auto Repair / Dealership</option>
+										<option value="restaurant">Restaurant / Food</option>
+										<option value="medical">Medical / Dental</option>
+										<option value="home-services">Home Services</option>
+										<option value="legal">Legal</option>
+										<option value="retail">Retail</option>
+										<option value="fitness">Fitness / Wellness</option>
+										<option value="other">Other</option>
+									</select>
+								</div>
+
+								<!-- Biggest challenge -->
+								<div class="space-y-2">
+									<label
+										class="text-xs font-bold uppercase tracking-widest text-white/40"
+										for="challenge"
+										>Biggest challenge right now?
+										<span class="text-white/20 normal-case tracking-normal font-normal ml-1">(optional)</span>
+									</label>
+									<textarea
+										id="challenge"
+										rows="5"
+										placeholder="e.g. We get traffic but nobody calls. Our competitor always shows up above us..."
+										class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-sm focus:outline-none focus:border-primary/70 focus:ring-1 focus:ring-primary/20 focus:bg-white/10 transition-all resize-none"
+									></textarea>
+								</div>
+
+								<!-- Submit -->
+								<button type="submit" class="btn-premium w-full justify-center" style="border-radius: 14px;">
+									Show Me Where I'm Losing Customers
+									<span class="btn-arrow">
+										<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+											<path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+										</svg>
+									</span>
+								</button>
+
+								<p class="text-center text-white/20 text-xs">
+									Free. No obligation. We'll only follow up if we find something worth fixing — and we usually do.
+								</p>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer
+			class="border-t border-white/5 py-8 px-6 mt-24 text-center"
+		>
+			<p class="text-white/20 text-xs font-bold tracking-widest">
+				© 2026 HYDRA DIGITAL OPS. ALL RIGHTS RESERVED.
+			</p>
+		</footer>
+
+		<script>
+			import { gsap } from "gsap";
+
+			// Orb animations
+			gsap.to("#audit-orb-1", {
+				x: -80,
+				y: 100,
+				duration: 10,
+				repeat: -1,
+				yoyo: true,
+				ease: "sine.inOut",
+			});
+			gsap.to("#audit-orb-2", {
+				x: 100,
+				y: -80,
+				duration: 13,
+				repeat: -1,
+				yoyo: true,
+				ease: "sine.inOut",
+				delay: 2,
+			});
+
+			// Entrance animations
+			const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+			tl.from("#audit-h1", {
+				y: 40,
+				opacity: 0,
+				duration: 1.1,
+				delay: 0.1,
+			})
+				.from(
+					"#audit-left p, #audit-left ul, #audit-left .glass",
+					{
+						y: 20,
+						opacity: 0,
+						duration: 0.8,
+						stagger: 0.15,
+					},
+					"-=0.7",
+				)
+				.from(
+					"#audit-form-wrap",
+					{
+						y: 40,
+						opacity: 0,
+						duration: 1,
+					},
+					"-=0.9",
+				);
+
+			// Input focus glow effect
+			document.querySelectorAll("input, textarea, select").forEach((el) => {
+				el.addEventListener("focus", () => {
+					gsap.to(el, {
+						scale: 1.01,
+						duration: 0.2,
+						ease: "power2.out",
+					});
+				});
+				el.addEventListener("blur", () => {
+					gsap.to(el, {
+						scale: 1,
+						duration: 0.2,
+						ease: "power2.out",
+					});
+				});
+			});
+		</script>
+	</body>
+</html>
